@@ -1,0 +1,58 @@
+{
+  "prompt_set_id": "zoom_sr_v1_2_2_paper_prompt_robustness_v2",
+  "protocol_id": "zoom_sr_v1_2_2_natural_causal_tool_turn",
+  "protocol_version": "1.2.2-rc1",
+  "created_at": "2026-09-20T00:00:00+08:00",
+  "evaluation_status": "not_run",
+  "supersedes": "evaluation/prompt_robustness/zoom_sr_v1_2_paper_v1",
+  "training_prompt_pool": "protocols/zoom_sr_v1_2_2_train_prompts_v1",
+  "training_policy": {
+    "P0": "training_seen_reference_equal_to_T0",
+    "P1": "evaluation_only_never_train",
+    "P2": "evaluation_only_never_train",
+    "P3": "evaluation_only_never_train",
+    "P4": "evaluation_only_never_train"
+  },
+  "prompts": [
+    {
+      "id": "P0",
+      "file": "P0_train_seen_zh_canonical.txt",
+      "language": "zh",
+      "variant": "canonical_training_seen_reference",
+      "sha256": "9c8f747e5320ce8015816a32dd6694f85d723340aeb054d0bda82a8b10ea826d"
+    },
+    {
+      "id": "P1",
+      "file": "P1_heldout_zh_concise.txt",
+      "language": "zh",
+      "variant": "concise_semantic_paraphrase",
+      "sha256": "db8c9887fe77c4f9e8d07f83c031cce5d7a14726f8462f40776a5faa3843c8cd"
+    },
+    {
+      "id": "P2",
+      "file": "P2_heldout_zh_reordered.txt",
+      "language": "zh",
+      "variant": "reordered_semantic_paraphrase",
+      "sha256": "e40d1d4a4924a8f71a39171491dfa623e13c0bd930c6a4e4c3a8536fa5d7a96b"
+    },
+    {
+      "id": "P3",
+      "file": "P3_heldout_en_equivalent.txt",
+      "language": "en",
+      "variant": "full_semantic_paraphrase",
+      "sha256": "277a305c36ad8cbe8151f4747cf858d563fa4ec98673379ebaf2ec77421d8769"
+    },
+    {
+      "id": "P4",
+      "file": "P4_heldout_en_minimal.txt",
+      "language": "en",
+      "variant": "minimal_semantic_paraphrase",
+      "sha256": "94f039db0941246c232a6504680e357eb8c487f5b7ca0e861cab2d821f36299f"
+    }
+  ],
+  "exact_collision_policy": "P0 must equal T0; P1-P4 must not equal any T0-T4 prompt",
+  "semantic_invariants_file": "semantic_invariants.md",
+  "formal_benchmark": "ZoomBench-845-HC",
+  "primary_estimand": "mean_P1_to_P4[accuracy(ZoomAgent, Pi) - accuracy(Base, Pi)]",
+  "selection_prohibition": "P1-P4 results must not select prompts, checkpoints, hyperparameters, data, or training mixture"
+}
