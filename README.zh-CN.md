@@ -25,16 +25,21 @@
 
 <p align="center"><img src="docs/assets/teaser.png" width="100%" alt="ZoomLynx 比较物体位置、辨认标志、计数，并在裁剪偏离目标后重新定位。"></p>
 
-## 📰 动态
+<a id="news"></a>
 
-- **2026-12-01** · 发布 ZoomLynx 推理、训练和评测代码。
-- **2026-11-30** · ZoomLynx 论文发表于 [arXiv](https://arxiv.org/abs/2611.40816)。
+## 📰 新闻
+
+- **2026-12-01：** 发布 ZoomLynx 源代码，涵盖[推理](inference/README.zh-CN.md)、[训练](training/README.zh-CN.md)和[评测](eval/README.zh-CN.md)。
+- **2026-11-30：** 在 Hugging Face 上发布 [ZoomLynx 4B 模型权重](https://huggingface.co/Skywalker0410/ZoomLynx)。
+- **2026-11-30：** 在 Hugging Face 上发布 [Aperture-580 评测集](https://huggingface.co/datasets/Skywalker0410/Aperture-580)，提供中英文题目和证据区域标注。
+- **2026-11-30：** [ZoomLynx 论文](https://arxiv.org/abs/2611.40816)已在 arXiv 上公开。[PDF 全文](https://arxiv.org/pdf/2611.40816) · [Hugging Face Papers](https://huggingface.co/papers/2611.40816)
+- **2026-11-27：** [ZoomLynx 项目主页](https://skywalker-yqz.github.io/ZoomLynx/)上线。
 
 <a name="contents"></a>
 
 ## 🧭 目录
 
-[主要贡献](#highlights) · [Aperture-580](#aperture-580) · [环境安装](#installation) · [下载](#downloads) · [部署选项](#deployment) · [快速开始](#quick-start) · [工具协议](#protocol) · [训练与强化学习](#training) · [评测](#evaluation) · [多视角示例](#multi-view) · [文档](#documentation) · [许可](#license) · [引用](#citation)
+[新闻](#news) · [主要贡献](#highlights) · [Aperture-580](#aperture-580) · [环境安装](#installation) · [下载](#downloads) · [部署选项](#deployment) · [快速开始](#quick-start) · [工具协议](#protocol) · [训练与强化学习](#training) · [评测](#evaluation) · [多视角示例](#multi-view) · [文档](#documentation) · [许可](#license) · [引用](#citation)
 
 <a name="highlights"></a>
 
@@ -89,12 +94,12 @@ python -m pip install flash-attn --no-build-isolation
 
 ## 📥 模型与评测集下载
 
-| 资源 | 内容 | Hugging Face | ModelScope |
+| 资源 | 内容 | Hugging Face | ModelScope（准备中） |
 | --- | --- | --- | --- |
 | ZoomLynx | 基于 Qwen3-VL-4B-Instruct 的 4B M2（SFT）权重 | [HF Model](https://huggingface.co/Skywalker0410/ZoomLynx) | [MS Model](https://www.modelscope.ai/models/Skywalker0410/ZoomLynx) |
 | Aperture-580 | 580 道问题、任务标签与证据区域 | [Benchmark@HF](https://huggingface.co/datasets/Skywalker0410/Aperture-580) | [Benchmark@MS](https://www.modelscope.ai/models/Skywalker0410/Aperture-580) |
 
-从上表任一模型入口下载完整权重，放入 `weights/ZoomLynx/`。从评测集入口获取 Aperture-580 自制标注。[评测脚本](eval/run_agent_eval.py)按行读取 JSON 对象。下面是[仓库评测格式说明](data/benchmarks/README.zh-CN.md)中的示例。
+从上表的 Hugging Face 入口下载模型权重和 Aperture-580 自制标注，将权重放入 `weights/ZoomLynx/`。[评测脚本](eval/run_agent_eval.py)按行读取 JSON 对象。下面是[仓库评测格式说明](data/benchmarks/README.zh-CN.md)中的示例。
 
 ```json
 {"sample_id":"sample_001","image":"sample_001.jpg","question":"...","reference_answer":"...","question_type":"blank","bucket":"necessary","oracle_region_0_1000":[100,200,400,500]}

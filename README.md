@@ -25,16 +25,21 @@
 
 <p align="center"><img src="docs/assets/teaser.png" width="100%" alt="ZoomLynx compares positions, reads fine details, counts objects and recovers from a missed crop."></p>
 
+<a id="news"></a>
+
 ## 📰 News
 
-- **2026-12-01** · Released the ZoomLynx inference, training and evaluation code.
-- **2026-11-30** · The ZoomLynx paper is available on [arXiv](https://arxiv.org/abs/2611.40816).
+- **2026-12-01:** Released the ZoomLynx source code for [inference](inference/README.md), [training](training/README.md), and [evaluation](eval/README.md).
+- **2026-11-30:** Released the [ZoomLynx 4B model weights](https://huggingface.co/Skywalker0410/ZoomLynx) on Hugging Face.
+- **2026-11-30:** Released the [Aperture-580 benchmark](https://huggingface.co/datasets/Skywalker0410/Aperture-580) on Hugging Face with Chinese and English questions and annotated evidence regions.
+- **2026-11-30:** The [ZoomLynx preprint](https://arxiv.org/abs/2611.40816) is available on arXiv. [PDF](https://arxiv.org/pdf/2611.40816) · [Hugging Face Papers](https://huggingface.co/papers/2611.40816)
+- **2026-11-27:** Launched the [ZoomLynx project page](https://skywalker-yqz.github.io/ZoomLynx/).
 
 <a name="contents"></a>
 
 ## 🧭 Contents
 
-[Highlights](#highlights) · [Aperture-580](#aperture-580) · [Installation](#installation) · [Downloads](#downloads) · [Deployment Options](#deployment) · [Quick Start](#quick-start) · [Tool Protocol](#protocol) · [Training & RL](#training) · [Evaluation](#evaluation) · [Multi-View Examples](#multi-view) · [Documentation](#documentation) · [License](#license) · [Citation](#citation)
+[News](#news) · [Highlights](#highlights) · [Aperture-580](#aperture-580) · [Installation](#installation) · [Downloads](#downloads) · [Deployment Options](#deployment) · [Quick Start](#quick-start) · [Tool Protocol](#protocol) · [Training & RL](#training) · [Evaluation](#evaluation) · [Multi-View Examples](#multi-view) · [Documentation](#documentation) · [License](#license) · [Citation](#citation)
 
 <a name="highlights"></a>
 
@@ -89,12 +94,12 @@ python -m pip install flash-attn --no-build-isolation
 
 ## 📥 Model and Benchmark Downloads
 
-| Artifact | Contents | Hugging Face | ModelScope |
+| Artifact | Contents | Hugging Face | ModelScope (coming soon) |
 | --- | --- | --- | --- |
 | ZoomLynx | 4B M2 (SFT) checkpoint, based on Qwen3-VL-4B-Instruct | [HF Model](https://huggingface.co/Skywalker0410/ZoomLynx) | [MS Model](https://www.modelscope.ai/models/Skywalker0410/ZoomLynx) |
 | Aperture-580 | 580 questions, task labels and evidence regions | [Benchmark@HF](https://huggingface.co/datasets/Skywalker0410/Aperture-580) | [Benchmark@MS](https://www.modelscope.ai/models/Skywalker0410/Aperture-580) |
 
-Download the full model from either mirror to `weights/ZoomLynx/`. Use the benchmark links above for the Aperture-580 annotations. The [evaluation runner](eval/run_agent_eval.py) reads one JSON object per line. This record is from the [original benchmark format guide](data/benchmarks/README.md).
+Use the Hugging Face links above to download the model weights and Aperture-580 annotations. Save the weights in `weights/ZoomLynx/`. The [evaluation runner](eval/run_agent_eval.py) reads one JSON object per line. This record is from the [original benchmark format guide](data/benchmarks/README.md).
 
 ```json
 {"sample_id":"sample_001","image":"sample_001.jpg","question":"...","reference_answer":"...","question_type":"blank","bucket":"necessary","oracle_region_0_1000":[100,200,400,500]}
