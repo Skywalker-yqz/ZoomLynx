@@ -30,7 +30,7 @@
 ## 📰 News
 
 - **2026-12-01:** Released the ZoomLynx source code for [inference](inference/README.md), [training](training/README.md), and [evaluation](eval/README.md).
-- **2026-11-30:** Released the [ZoomLynx 4B model weights](https://huggingface.co/Skywalker0410/ZoomLynx) on Hugging Face.
+- **2026-11-30:** Released the [ZoomLynx M2 (4B SFT) checkpoint](https://huggingface.co/Skywalker0410/ZoomLynx) on Hugging Face.
 - **2026-11-30:** Released the [Aperture-580 benchmark](https://huggingface.co/datasets/Skywalker0410/Aperture-580) on Hugging Face with Chinese and English questions and annotated evidence regions.
 - **2026-11-30:** The [ZoomLynx preprint](https://arxiv.org/abs/2611.40816) is available on arXiv. [PDF](https://arxiv.org/pdf/2611.40816) · [Hugging Face Papers](https://huggingface.co/papers/2611.40816)
 - **2026-11-27:** Launched the [ZoomLynx project page](https://skywalker-yqz.github.io/ZoomLynx/).
@@ -45,15 +45,15 @@
 
 ## ✨ Research Highlights
 
-- **Preserving real failures and repairing them.** When a crop misses its target, we keep the policy’s call and the image it actually received. A teacher continues from this prefix, and we supervise the corrected continuation.
-- **Training a budgeted observation policy.** ZoomLynx reduces observation to three decisions: whether to inspect, where to look, and when to answer or abstain.
-- **Building a diagnostic benchmark.** We built [Aperture-580](#aperture-580) with annotated task categories and evidence regions, enabling analysis of model behavior beyond final-answer accuracy.
+- **Preserving real failures and repairing them.** When the first crop misses its target, we keep the model’s tool call and the image it saw. A teacher continues from that history. On repaired trajectories, only the corrected continuation is supervised.
+- **Training a budgeted observation policy.** With a single zoom tool and up to three calls, ZoomLynx learns when to inspect, where to zoom, and when to stop. We train the policy with Selective Zoom Training (M2), then compare two branches trained independently from M2, DPO (M3) and GSPO (M4).
+- **Building a diagnostic benchmark.** [Aperture-580](#aperture-580) annotates task categories and evidence regions so we can evaluate the model’s observation decisions alongside its final answers.
 
 <a name="aperture-580"></a>
 
 ## 🔎 Aperture-580
 
-Aperture-580 pairs each question with a task bucket and an oracle region to measure over-call rate, necessary-observation recall, localization, and abstention. The 580 questions fall into four categories.
+Aperture-580 contains 580 questions in four categories. The over-call rate is the fraction of Direct questions on which the model still zooms. Necessary-observation recall is the fraction of Necessary questions on which it zooms at least once. The annotated regions show whether the first crop contains the evidence. In a separate recovery test, every model starts from the same faulty first crop on each selected question.
 
 | Category | Questions | Expected behavior |
 | --- | ---: | --- |
@@ -192,7 +192,7 @@ The terminal action is `answer` or `stop`. A `stop` adds a reason such as `insuf
 
 ## 🏋️ Training
 
-The paper’s Selective Zoom Training uses five kinds of trajectories. **Direct** answers from the original image. **Necessary-Zoom** and **Multi-region** gather evidence from one or more regions. **Recovery** retries after a missed crop. **Stop/Abstain** ends the episode when the image cannot support an answer.
+Selective Zoom Training uses more than 237,000 supervised examples. The trajectories teach five behaviors that can overlap. **Direct** answers from the original image. **Necessary-Zoom** inspects one local detail. **Recovery** returns to the original image after a missed crop. **Multi-region** combines evidence from distinct regions. **Stop/Abstain** gives a reason when the evidence cannot support an answer.
 
 <p align="center"><img src="docs/assets/pipeline.png" width="100%" alt="Construction of model-in-the-loop training trajectories for the five observation behaviors."></p>
 
@@ -289,7 +289,7 @@ The behavior report reads `bucket` and the recorded crop boxes. For `direct` it 
 
 ### 📊 Paper results
 
-ZoomLynx M2 (SFT) reaches **71.55%** accuracy on Aperture-580. M3 (DPO) reaches **62.60%** on ZoomBench and **94.76%** on V\*Bench.
+The released M2 (SFT) checkpoint scores **71.55%** on Aperture-580. M3 (DPO) scores **62.60%** on ZoomBench and **94.76%** on V\*Bench. M4 (GSPO) scores **61.18%** and **94.24%** on those two benchmarks, above GPT-5.5 and Gemini-3.1-pro in their direct-answer settings. [Results for all seven benchmarks](docs/MODELS.md#reference-results)
 
 <p align="center"><img src="docs/assets/results.png" width="565" alt="Accuracy of ZoomLynx M2, M4 and the three highest-scoring baselines on each benchmark."></p>
 
@@ -299,7 +299,7 @@ ZoomLynx M2 (SFT) reaches **71.55%** accuracy on Aperture-580. M3 (DPO) reaches 
 
 ## 🔍 Multi-View Examples from the Paper
 
-The paper illustrates zero-shot view selection by a policy trained on single images. The demo and batch runner in this repository each take one original image per question. Later tool calls can select crops returned earlier in that episode.
+The paper shows four zero-shot examples with a policy trained on single images. In the MMSI-Bench example, the second crop lands on a doorframe. The model switches views, locates the table, and correctly judges it longer than the piano. The demo and batch runner here each take one original image per question. Later calls can select crops returned earlier in the episode.
 
 <p align="center"><img src="docs/assets/multi-view.png" width="100%" alt="Zero-shot examples of selecting evidence across images and views."></p>
 

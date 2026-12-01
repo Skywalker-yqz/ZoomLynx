@@ -35,6 +35,8 @@ python eval/run_agent_eval.py --benchmark "$BENCH" --image-root "$IMAGES" \
 - `--base-url` ends in `/v1`, and `--model` is the name served by that endpoint. `--sr-url` overrides the full `executor.sr_endpoint` URL in the chosen protocol.
 - `--limit N` evaluates the first N input rows. `--output-dir` receives `rollout.jsonl` plus a directory per sample containing crops and `trace.json`. Output appends to the rollout. Use a fresh directory for a new experiment or pass `--resume` to skip IDs already recorded there.
 
+The paper evaluates two settings. In **Direct**, the model answers once from the original image. In **Agent**, it can zoom up to three times before answering or stopping. Both use greedy decoding. For the paper’s Agent settings, start vLLM with `GPU_MEM=0.85` and pass `--max-new-tokens 2048` to the runner. [Evaluation conditions](https://arxiv.org/pdf/2611.40816#page=14) · [Serving parameters, Table 14](https://arxiv.org/pdf/2611.40816#page=19)
+
 ## Scores and traces
 
 The rule scorer normalizes answers and checks equality or containment. Multiple-choice references use the uppercased text. For a semantic judgement, supply an OpenAI-compatible judge endpoint and model. The endpoint and model default to `OPENAI_API_BASE` and `JUDGE_MODEL` when these are set. A remote endpoint requires `OPENAI_API_KEY` or `--api-key`. The bundled judge returns a binary decision on whether the prediction is equivalent to the reference. For open-ended Chinese answers on Aperture-580, the paper used GPT-5.5 to assign one of three labels (equivalent, partial, or different). Only equivalent answers received credit. Each request includes the question, reference answer and prediction.
@@ -57,7 +59,7 @@ Summary reports accuracy, tool-use rate and mean calls. The behaviour script rea
 | multi | Fraction with at least two calls and a correct rule-scored answer |
 | stop | Fraction with terminal action `stop` |
 
-The CLI emits the per-bucket summaries listed above.
+In the paper, a separate audit checks whether abstention is justified on the 74 Stop questions. A controlled recovery test uses 150 Necessary questions from Aperture-580 and 150 questions from ZoomBench. Each model receives the same faulty first crop for a given question. Absolute recovery requires a later crop that covers at least half the annotated evidence region and a correct final answer. [Appendix B.1](https://arxiv.org/pdf/2611.40816#page=14)
 
 ## Prompt robustness
 

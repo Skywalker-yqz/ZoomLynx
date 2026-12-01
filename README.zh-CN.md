@@ -30,7 +30,7 @@
 ## 📰 新闻
 
 - **2026-12-01：** 发布 ZoomLynx 源代码，涵盖[推理](inference/README.zh-CN.md)、[训练](training/README.zh-CN.md)和[评测](eval/README.zh-CN.md)。
-- **2026-11-30：** 在 Hugging Face 上发布 [ZoomLynx 4B 模型权重](https://huggingface.co/Skywalker0410/ZoomLynx)。
+- **2026-11-30：** 在 Hugging Face 上发布 [ZoomLynx M2（4B SFT）模型权重](https://huggingface.co/Skywalker0410/ZoomLynx)。
 - **2026-11-30：** 在 Hugging Face 上发布 [Aperture-580 评测集](https://huggingface.co/datasets/Skywalker0410/Aperture-580)，提供中英文题目和证据区域标注。
 - **2026-11-30：** [ZoomLynx 论文](https://arxiv.org/abs/2611.40816)已在 arXiv 上公开。[PDF 全文](https://arxiv.org/pdf/2611.40816) · [Hugging Face Papers](https://huggingface.co/papers/2611.40816)
 - **2026-11-27：** [ZoomLynx 项目主页](https://skywalker-yqz.github.io/ZoomLynx/)上线。
@@ -45,15 +45,15 @@
 
 ## ✨ 论文贡献
 
-- **保留并修正真实的失败轨迹。** 当裁剪偏离目标时，我们保留模型的调用和它实际看到的图像。教师模型从这段轨迹继续推理，修正后的后续步骤用于监督训练。
-- **训练有调用预算的观察策略。** ZoomLynx 学习三个决策：是否需要查看细节、应当看哪里，以及何时作答或弃答。
-- **构建诊断性评测基准。** [Aperture-580](#aperture-580) 标注了任务类别与证据区域，便于在最终答案准确率之外分析模型的观察行为。
+- **保留并修正真实的失败轨迹。** 当第一次裁剪偏离目标时，我们保留模型的工具调用及其实际看到的图像，让教师模型从这里继续推理。对修正过的轨迹，仅用后续纠正的步骤计算训练损失。
+- **训练有调用预算的观察策略。** ZoomLynx 只有一个放大工具，每题最多调用三次，学习何时观察、放大哪里、何时停止。我们先通过选择性放大训练得到 M2，再从同一个 M2 分别训练并比较 DPO（M3）和 GSPO（M4）两个分支。
+- **构建诊断性评测基准。** [Aperture-580](#aperture-580) 标注了任务类别和证据区域，可同时评估模型的观察决策和最终答案。
 
 <a name="aperture-580"></a>
 
 ## 🔎 Aperture-580
 
-Aperture-580 为每道题标注任务类别与参考证据区域，用于衡量多余调用、必要观察的召回率、定位和弃答行为。580 道题分为四类。
+Aperture-580 的 580 道题分为四类。多余调用率是 Direct 题中模型仍调用放大工具的比例，必要观察召回率是 Necessary 题中模型至少放大一次的比例。证据区域标注用于判断首次裁剪是否完整覆盖证据。论文另设恢复实验，对每道入选题，都让各模型从同一次偏离目标的裁剪开始。
 
 | 类别 | 题数 | 预期行为 |
 | --- | ---: | --- |
@@ -192,7 +192,7 @@ python inference/zoom_sr_executor.py --image /path/to/image.jpg \
 
 ## 🏋️ 训练
 
-论文中的选择性放大训练（Selective Zoom Training）使用五类轨迹。**Direct** 直接依据原图作答。**Necessary-Zoom** 和 **Multi-region** 分别从一个或多个区域获取证据。**Recovery** 在首次裁剪没有命中目标后重新观察。**Stop/Abstain** 在图像证据不足以作答时结束本轮交互。
+选择性放大训练（Selective Zoom Training）使用超过 23.7 万条监督样本。一条轨迹可以覆盖多种观察行为。**Direct** 直接依据原图作答。**Necessary-Zoom** 放大并查看一处局部细节。**Recovery** 在裁剪偏离目标后回到原图重新定位。**Multi-region** 综合不同区域的证据。**Stop/Abstain** 在证据不足以作答时停止，并说明原因。
 
 <p align="center"><img src="docs/assets/pipeline.png" width="100%" alt="从模型实际交互中构建五类观察行为的训练轨迹。"></p>
 
@@ -289,7 +289,7 @@ python eval/behavior_metrics.py --benchmark "$BENCH" --rollout "$RUN/rollout.jso
 
 ### 📊 论文结果
 
-ZoomLynx M2（SFT）在 Aperture-580 上的准确率为 **71.55%**。M3（DPO）在 ZoomBench 和 V\*Bench 上的准确率分别为 **62.60%** 和 **94.76%**。
+已发布的 M2（SFT）在 Aperture-580 上的准确率为 **71.55%**。在 ZoomBench 和 V\*Bench 上，M3（DPO）分别为 **62.60%** 和 **94.76%**，M4（GSPO）分别为 **61.18%** 和 **94.24%**。在这两项评测中，M4 的得分高于直接作答设置下的 GPT-5.5 和 Gemini-3.1-pro。[七项基准的完整结果](docs/MODELS.zh-CN.md#参考结果)
 
 <p align="center"><img src="docs/assets/results.png" width="565" alt="ZoomLynx M2、M4 与各项评测中排名前三的基线的准确率。"></p>
 
@@ -299,7 +299,7 @@ ZoomLynx M2（SFT）在 Aperture-580 上的准确率为 **71.55%**。M3（DPO）
 
 ## 🔍 论文中的多视角示例
 
-论文展示了使用单图训练的策略如何在零样本示例中选择视图。仓库的单图示例和批量评测都为每个问题读取一张原图，后续工具调用可以选择本轮交互已返回的裁剪。
+论文用四个零样本示例展示了单图训练的策略如何跨视图取证。在 MMSI-Bench 的例子中，第二次裁剪只看到了门框。模型切换视图找到桌子，正确判断桌子比钢琴长。仓库中的演示和批量评测每题读取一张原图，后续调用可以选择本轮交互已返回的裁剪图。
 
 <p align="center"><img src="docs/assets/multi-view.png" width="100%" alt="跨图像和视角选择证据的零样本示例。"></p>
 

@@ -35,6 +35,8 @@ python eval/run_agent_eval.py --benchmark "$BENCH" --image-root "$IMAGES" \
 - `--base-url` 通常以 `/v1` 结尾，`--model` 须对应服务端的模型名称。`--sr-url` 可覆盖所选协议的完整超分地址 `executor.sr_endpoint`。
 - `--limit N` 取前 N 条记录。`--output-dir` 下会追加写入 `rollout.jsonl`，并在每个样本的子目录保存裁剪图和 `trace.json`。新实验使用新目录；续跑时传入 `--resume` 跳过已记录的 ID。
 
+论文比较了两种设置。**Direct** 模型只看原图，直接作答一次。**Agent** 模型在作答或停止前最多可放大三次。两种设置均采用贪心解码。复现论文的 Agent 推理设置时，启动 vLLM 使用 `GPU_MEM=0.85`，评测脚本传入 `--max-new-tokens 2048`。[评测条件](https://arxiv.org/pdf/2611.40816#page=14) · [表 14 的推理参数](https://arxiv.org/pdf/2611.40816#page=19)
+
 ## 答案与行为评分
 
 规则评分对文本做归一化后检查相等或包含关系，选择题比较转为大写后的文本。语义评分需提供兼容 OpenAI 接口的裁判模型及端点。设置环境变量 `OPENAI_API_BASE`、`JUDGE_MODEL` 可提供对应默认值。远程端点还需设置 `OPENAI_API_KEY` 或传入 `--api-key`。仓库提供的裁判脚本直接判断预测与参考答案是否等价。论文使用 GPT-5.5 将 Aperture-580 中文开放题的答案判为等价、部分正确或不同，仅等价答案得分。每个请求包含问题、参考答案和模型预测。
@@ -57,7 +59,7 @@ python eval/judge_gpt.py --bench "$BENCH" --run "$RUN/rollout.jsonl" --out "$RUN
 | multi | 调用至少两次且规则答案正确的比例 |
 | stop | 终止动作为 `stop` 的比例 |
 
-命令行脚本输出上表的分组统计。
+论文对 74 道 Stop 题单独核查弃答理由是否成立。受控恢复实验从 Aperture-580 的 Necessary 类和 ZoomBench 各选 150 道题。对同一道题，所有模型先看到相同的、偏离目标的裁剪。只有后续裁剪覆盖至少一半标注证据区域、且最终回答正确，才计为一次绝对恢复。[附录 B.1](https://arxiv.org/pdf/2611.40816#page=14)
 
 ## 提示词稳健性
 
