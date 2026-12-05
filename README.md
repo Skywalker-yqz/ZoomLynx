@@ -14,6 +14,7 @@
   <a href="https://arxiv.org/abs/2611.40816"><img src="docs/assets/badges/paper.svg" alt="Paper"></a>
   <a href="https://arxiv.org/pdf/2611.40816"><img src="docs/assets/badges/pdf.svg" alt="PDF"></a>
   <a href="https://huggingface.co/Skywalker0410/ZoomLynx"><img src="docs/assets/badges/hf.svg" alt="HF Model"></a>
+  <a href="https://huggingface.co/spaces/hugging-apps/zoomlynx"><img src="docs/assets/badges/hf-demo.svg" alt="HF Demo"></a>
   <a href="https://www.modelscope.ai/models/Skywalker0410/ZoomLynx"><img src="docs/assets/badges/ms.svg" alt="ModelScope"></a>
   <a href="https://skywalker-yqz.github.io/ZoomLynx/"><img src="docs/assets/badges/home.svg" alt="Project Page"></a>
   <a href="https://github.com/Skywalker-yqz/ZoomLynx"><img src="docs/assets/badges/github.svg" alt="GitHub"></a>
