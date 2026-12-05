@@ -95,12 +95,12 @@ python -m pip install flash-attn --no-build-isolation
 
 ## 📥 模型与评测集下载
 
-| 资源 | 内容 | Hugging Face | ModelScope（准备中） |
+| 资源 | 内容 | Hugging Face | ModelScope |
 | --- | --- | --- | --- |
 | ZoomLynx | 基于 Qwen3-VL-4B-Instruct 的 4B M2（SFT）权重 | [HF Model](https://huggingface.co/Skywalker0410/ZoomLynx) | [MS Model](https://www.modelscope.ai/models/Skywalker0410/ZoomLynx) |
 | Aperture-580 | 580 道问题、任务标签与证据区域 | [Benchmark@HF](https://huggingface.co/datasets/Skywalker0410/Aperture-580) | [Benchmark@MS](https://www.modelscope.ai/models/Skywalker0410/Aperture-580) |
 
-从上表的 Hugging Face 入口下载模型权重和 Aperture-580 自制标注，将权重放入 `weights/ZoomLynx/`。[评测脚本](eval/run_agent_eval.py)按行读取 JSON 对象。下面是[仓库评测格式说明](data/benchmarks/README.zh-CN.md)中的示例。
+从上表的 Hugging Face 或 ModelScope 入口下载模型权重和 Aperture-580 自制标注，将权重放入 `weights/ZoomLynx/`。[评测脚本](eval/run_agent_eval.py)按行读取 JSON 对象。下面是[仓库评测格式说明](data/benchmarks/README.zh-CN.md)中的示例。
 
 ```json
 {"sample_id":"sample_001","image":"sample_001.jpg","question":"...","reference_answer":"...","question_type":"blank","bucket":"necessary","oracle_region_0_1000":[100,200,400,500]}

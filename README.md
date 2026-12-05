@@ -95,12 +95,12 @@ python -m pip install flash-attn --no-build-isolation
 
 ## 📥 Model and Benchmark Downloads
 
-| Artifact | Contents | Hugging Face | ModelScope (coming soon) |
+| Artifact | Contents | Hugging Face | ModelScope |
 | --- | --- | --- | --- |
 | ZoomLynx | 4B M2 (SFT) checkpoint, based on Qwen3-VL-4B-Instruct | [HF Model](https://huggingface.co/Skywalker0410/ZoomLynx) | [MS Model](https://www.modelscope.ai/models/Skywalker0410/ZoomLynx) |
 | Aperture-580 | 580 questions, task labels and evidence regions | [Benchmark@HF](https://huggingface.co/datasets/Skywalker0410/Aperture-580) | [Benchmark@MS](https://www.modelscope.ai/models/Skywalker0410/Aperture-580) |
 
-Use the Hugging Face links above to download the model weights and Aperture-580 annotations. Save the weights in `weights/ZoomLynx/`. The [evaluation runner](eval/run_agent_eval.py) reads one JSON object per line. This record is from the [original benchmark format guide](data/benchmarks/README.md).
+Use the Hugging Face or ModelScope links above to download the model weights and Aperture-580 annotations. Save the weights in `weights/ZoomLynx/`. The [evaluation runner](eval/run_agent_eval.py) reads one JSON object per line. This record is from the [original benchmark format guide](data/benchmarks/README.md).
 
 ```json
 {"sample_id":"sample_001","image":"sample_001.jpg","question":"...","reference_answer":"...","question_type":"blank","bucket":"necessary","oracle_region_0_1000":[100,200,400,500]}
