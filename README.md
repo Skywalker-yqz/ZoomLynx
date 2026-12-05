@@ -326,3 +326,12 @@ ZoomLynx code is licensed under [Apache 2.0](LICENSE). The authors dedicate thei
 <a name="citation"></a>
 
 ## 📖 Citation
+
+```bibtex
+@article{wei2026zoomlynx,
+  title={{ZoomLynx}: Learning to Zoom In on What Matters},
+  author={Wei, Wei and Shi, Dongzi and Yu, Qize and Ding, Xini and Chen, Hongming and Song, Wenxuan and He, Minghua and Zhou, Bohan and Liang, Jiaqi and Wang, Yuran and others},
+  journal={arXiv preprint arXiv:2611.40816},
+  year={2026}
+}
+```

@@ -326,3 +326,12 @@ ZoomLynx 代码采用 [Apache 2.0](LICENSE) 许可，作者对自制的 Aperture
 <a name="citation"></a>
 
 ## 📖 引用
+
+```bibtex
+@article{wei2026zoomlynx,
+  title={{ZoomLynx}: Learning to Zoom In on What Matters},
+  author={Wei, Wei and Shi, Dongzi and Yu, Qize and Ding, Xini and Chen, Hongming and Song, Wenxuan and He, Minghua and Zhou, Bohan and Liang, Jiaqi and Wang, Yuran and others},
+  journal={arXiv preprint arXiv:2611.40816},
+  year={2026}
+}
+```
